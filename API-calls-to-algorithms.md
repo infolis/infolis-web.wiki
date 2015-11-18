@@ -1,4 +1,3 @@
-# API calls to algorithms
 
 ![api-execute](https://cloud.githubusercontent.com/assets/5199995/11243702/cdc33f1a-8e09-11e5-877c-42fd6651837f.jpg)
 
