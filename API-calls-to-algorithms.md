@@ -14,7 +14,8 @@ The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile]
   ]
 }
 ```
-If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property. This can improve the performance of the Bootstrapping learning algorithms
+If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property (see also: [BibliographyExtractor]). This can improve the performance of the Bootstrapping learning algorithms.
+
 ```
 {
   "algorithm": "io.github.infolis.algorithm.TextExtractor",
@@ -22,6 +23,19 @@ If you like to remove the bibliography sections during text extraction, you can 
     "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
   ],
   "removeBib": "true"
+}
+```
+
+## BibliographyExtractor
+
+The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile] uris (http://infolis.gesis.org/infolink/schema/InfolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
+
+```
+{
+  "algorithm": "io.github.infolis.algorithm.TextExtractor",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
+  ]
 }
 ```
 
