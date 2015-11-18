@@ -5,13 +5,23 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 ## TextExtractor
 
-The TextExtractor extracts the text as text from the pdf files. It just needs the uri of an [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile) which references the pdf file. Example value for `execution`
+The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile] uris (http://infolis.gesis.org/infolink/schema/InfolisFile) which reference the pdf files. Example value for `execution`
 ```
 {
   "algorithm": "io.github.infolis.algorithm.TextExtractor",
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
   ]
+}
+```
+If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property. This can improve the performance of the Bootstrapping learning algorithms
+```
+{
+  "algorithm": "io.github.infolis.algorithm.TextExtractor",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
+  ],
+  "removeBib": "true"
 }
 ```
 
