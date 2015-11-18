@@ -98,13 +98,15 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
   "reliabilityThreshold": 0.6
 }
 ```
-## Specifying [InfolisFile]s, [Entity] instances and [InfolisPattern]s indirectly by using their tags
-Whenever a list of uris of [InfolisFile]s, [Entity] instances or [InfolisPattern]s is required as parameter, you may alternatively specify their tags. This will fill in the URIs of all corresponding items in the database having either of the specified tags. 
-```
+
+## Specifying [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity) and [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) uris indirectly by using their tags
+Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity) or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
+
+```js
 {
   "algorithm": "io.github.infolis.algorithm.PatternApplier",
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
   ],
-  "patterns": { "tags": ["tag1", "tag2"] }
+  "tags": {"InfolisPattern": ["tag1", "tag2"] }
 }
