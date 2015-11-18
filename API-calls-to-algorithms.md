@@ -1,4 +1,5 @@
 
+
 ![api-execute](https://cloud.githubusercontent.com/assets/5199995/11243702/cdc33f1a-8e09-11e5-877c-42fd6651837f.jpg)
 
 All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/schema/Algorithm). They can be called from the [api/execute](http://infolis.gesis.org/infolink/api#!/helper/post_api_execute) endpoint. In this interface you have to input some JSON for the required parameter `execution`. The Model Schema on the right can be useful, but normally only a fraction of the parameters must be specified for a specific algorithm. We show here some examples, how this can to be done. (Note that the example URIs might not exist anymore.)
@@ -28,7 +29,7 @@ If you like to remove the bibliography sections during text extraction, you can 
 
 ## BibliographyExtractor
 
-The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile] uris (http://infolis.gesis.org/infolink/schema/InfolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
+The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
 
 ```
 {
@@ -41,7 +42,7 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 
 ## PatternApplier
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. It requires a list of [InfolisFile] uris as inputFiles and a list of [InfolisPattern] uris.
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern).
 
 ```
 {
@@ -57,7 +58,7 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned........It requires a list of [InfolisFile] uris as inputFiles and a list of [InfolisPattern] uris.
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern).
 
 ```
 {
