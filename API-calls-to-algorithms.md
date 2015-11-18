@@ -41,6 +41,8 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 
 ## PatternApplier
 
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. It requires a list of [InfolisFile] uris as inputFiles and a list of [InfolisPattern] uris.
+
 ```
 {
   "algorithm": "io.github.infolis.algorithm.PatternApplier",
@@ -53,7 +55,9 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 }
 ```
 
-## FrequencyBasedBootrstrapping
+## FrequencyBasedBootstrapping
+This algorithm requires a set of inputFiles and a set of seeds to learn patterns on the data. The fields "maxIterations", "upperCaseConstraint", "bootstrapStrategy" and "removeBib" or optional. If not specified, default values will be used. Note: setting "upperCaseConstraint" to "true" is strongly recommended. 
+...link to allowed values...
 
 ```
 {
@@ -61,11 +65,13 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
   ],
-  "searchTerm": "ALLBUS",
   "seeds": [
     "ALLBUS"
   ],
+  "bootstrapStrategy":"mergeAll",
+  "upperCaseConstraint":"true",
   "maxIterations": 3,
-  "reliabilityThreshold": 0
+  "removeBib":"false",
+  "reliabilityThreshold": 0.6
 }
 ```
