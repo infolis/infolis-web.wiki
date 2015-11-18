@@ -55,6 +55,22 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
 }
 ```
 
+## ApplyPatternAndResolve
+
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned........It requires a list of [InfolisFile] uris as inputFiles and a list of [InfolisPattern] uris.
+
+```
+{
+  "algorithm": "io.github.infolis.algorithm.PatternApplier",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
+  ],
+  "patterns": [
+    "http://infolis.gesis.org/infolink/api/infolisPattern/1cdf46e0-87a0-11e5-8843-4fc67ab473b4"
+  ]
+}
+```
+
 ## FrequencyBasedBootstrapping
 This algorithm requires a set of inputFiles and a set of seeds to learn patterns on the data. The fields "maxIterations", "upperCaseConstraint", "bootstrapStrategy" and "removeBib" or optional. If not specified, default values will be used. Note: setting "upperCaseConstraint" to "true" is strongly recommended. 
 ...link to allowed values...
