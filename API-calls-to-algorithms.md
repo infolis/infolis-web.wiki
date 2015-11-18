@@ -42,7 +42,7 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 
 ## PatternApplier
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern).
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReferences](http://infolis.gesis.org/infolink/schema/TextualReference). It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern).
 
 ```
 {
