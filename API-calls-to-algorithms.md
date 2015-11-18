@@ -61,7 +61,7 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern).
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern) and a list of [QueryService URIs](http://infolis.gesis.org/infolink/schema/QueryService). 
 
 ```js
 {
@@ -71,6 +71,9 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
   ],
   "patterns": [
     "http://infolis.gesis.org/infolink/api/infolisPattern/1cdf46e0-87a0-11e5-8843-4fc67ab473b4"
+  ]
+  "queryServices": [
+    "http://infolis.gesis.org/infolink/api/queryService/a8cfa910-8e44-11e5-ae62-d37d53c52a4a"
   ]
 }
 ```
@@ -96,7 +99,7 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
 }
 ```
 ## Specifying [InfolisFile]s, [Entity] instances and [InfolisPattern]s indirectly by using their tags
-Whenever a list of uris of [InfolisFile]s, [Entity] instances or [InfolisPattern]s is required as parameter, you may alternatively specify their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
+Whenever a list of uris of [InfolisFile]s, [Entity] instances or [InfolisPattern]s is required as parameter, you may alternatively specify their tags. This will fill in the URIs of all corresponding items in the database having either of the specified tags. 
 ```
 {
   "algorithm": "io.github.infolis.algorithm.PatternApplier",
