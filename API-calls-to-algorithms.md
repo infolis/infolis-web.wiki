@@ -18,7 +18,7 @@ The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile 
 }
 ```
 
-If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property (see also: [BibliographyExtractor](#BibliographyExtractor)). This can improve the performance of the Bootstrapping learning algorithms.
+If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property (see also: [BibliographyExtractor](#bibliographyextractor)). This can improve the performance of the Bootstrapping learning algorithms.
 
 ```js
 {
