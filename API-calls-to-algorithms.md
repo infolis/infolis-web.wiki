@@ -10,11 +10,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [PatternApplier](#PatternApplier)
 * [ApplyPatternAndResolve](#ApplyPatternAndResolve)
 * [FrequencyBasedBootstrapping](#FrequencyBasedBootstrapping)
-* [Using Tags](#Using Tags)
-
-
-In addition, tagMap objects can be specified to [select input files or extraction patterns by their tags](#Selection of input files and extraction patterns using tags).
-
+* [Utility: Using Tags](#Using Tags)
 
 
 ## TextExtractor
