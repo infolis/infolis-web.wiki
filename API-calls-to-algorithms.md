@@ -10,6 +10,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [PatternApplier](#patternapplier)
 * [ApplyPatternAndResolve](#applypatternandresolve)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
+* [Utility: Assigning Tags](#assigning-tags)
 * [Utility: Using Tags](#using-tags)
 
 
@@ -105,6 +106,13 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
   "removeBib":"false",
   "reliabilityThreshold": 0.6
 }
+```
+
+## Assigning Tags
+For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s.
+```js
+
+
 ```
 
 ## Using Tags
