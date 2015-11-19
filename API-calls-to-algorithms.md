@@ -16,7 +16,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 ## TextExtractor
 
-The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) which reference the pdf files. Example value for `execution`
+The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) which reference the pdf files. Example value for `execution`
 
 ```js
 {
@@ -41,7 +41,7 @@ If you like to remove the bibliography sections during text extraction, you can 
 
 ## BibliographyExtractor
 
-The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
+The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
 
 ```js
 {
@@ -54,7 +54,7 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 
 ## PatternApplier
 
-This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/InfolisPattern)s on given inputFiles to extract [TextualReferences](http://infolis.gesis.org/infolink/schema/TextualReference). It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/InfolisPattern).
+This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s on given inputFiles to extract [TextualReferences](http://infolis.gesis.org/infolink/schema/TextualReference). It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern).
 
 ```js
 {
@@ -70,7 +70,7 @@ This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infoli
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/InfolisPattern) and a list of [QueryService URIs](http://infolis.gesis.org/infolink/api/QueryService). 
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [QueryService URIs](http://infolis.gesis.org/infolink/api/queryService). 
 
 ```js
 {
