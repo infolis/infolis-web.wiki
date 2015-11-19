@@ -7,7 +7,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 ## TextExtractor
 
-The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) which reference the pdf files. Example value for `execution`
+The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) which reference the pdf files. Example value for `execution`
 
 ```js
 {
@@ -18,7 +18,7 @@ The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile 
 }
 ```
 
-If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property (see also: [BibliographyExtractor]). This can improve the performance of the Bootstrapping learning algorithms.
+If you like to remove the bibliography sections during text extraction, you can add the "removeBib" property (see also: [BibliographyExtractor](#BibliographyExtractor)). This can improve the performance of the Bootstrapping learning algorithms.
 
 ```js
 {
@@ -32,11 +32,11 @@ If you like to remove the bibliography sections during text extraction, you can 
 
 ## BibliographyExtractor
 
-The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
+The BibliographyExtractor can also be applied on existing text files. It needs a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) referencing the input text files. It will try to remove the bibliographies and create new text files. Please note that BibliographyExtractor uses a heuristic to identify bibliography sections and may occasionally remove too little or too much text.
 
 ```js
 {
-  "algorithm": "io.github.infolis.algorithm.TextExtractor",
+  "algorithm": "io.github.infolis.algorithm.BibliographyExtractor",
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
   ]
@@ -45,7 +45,7 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 
 ## PatternApplier
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReferences](http://infolis.gesis.org/infolink/schema/TextualReference). It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern).
+This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/InfolisPattern)s on given inputFiles to extract [TextualReferences](http://infolis.gesis.org/infolink/schema/TextualReference). It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/InfolisPattern).
 
 ```js
 {
@@ -61,7 +61,7 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/schema/InfolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/schema/InfolisPattern) and a list of [QueryService URIs](http://infolis.gesis.org/infolink/schema/QueryService). 
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/InfolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/InfolisPattern) and a list of [QueryService URIs](http://infolis.gesis.org/infolink/api/QueryService). 
 
 ```js
 {
