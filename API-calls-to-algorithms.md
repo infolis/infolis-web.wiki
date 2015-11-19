@@ -109,10 +109,31 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
 ```
 
 ## Assigning Tags
-For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s.
+For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s. Simply add a line specifying a list of tags to the json call:
 ```js
-
-
+{
+  ...
+  "tags": ["tag1", "tag2"],
+  ...
+}
+```
+To assign tags to files and patterns created during learning with FrequencyBasedBootstrapping, for example, a call could look like this:
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.FrequencyBasedBootstrapping",
+  "tags": ["tag1", "tag2"],
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
+  ],
+  "seeds": [
+    "ALLBUS"
+  ],
+  "bootstrapStrategy":"mergeAll",
+  "upperCaseConstraint":"true",
+  "maxIterations": 3,
+  "removeBib":"false",
+  "reliabilityThreshold": 0.6
+}
 ```
 
 ## Using Tags
