@@ -3,7 +3,19 @@
 
 ![api-execute](https://cloud.githubusercontent.com/assets/5199995/11243702/cdc33f1a-8e09-11e5-877c-42fd6651837f.jpg)
 
-All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/schema/Algorithm). They can be called from the [api/execute](http://infolis.gesis.org/infolink/api#!/helper/post_api_execute) endpoint. In this interface you have to input some JSON for the required parameter `execution`. The Model Schema on the right can be useful, but normally only a fraction of the parameters must be specified for a specific algorithm. We show here some examples, how this can to be done. (Note that the example URIs might not exist anymore.)
+All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/schema/Algorithm). They can be called from the [api/execute](http://infolis.gesis.org/infolink/api#!/helper/post_api_execute) endpoint. In this interface you have to input some JSON for the required parameter `execution`. The Model Schema on the right can be useful, but normally only a fraction of the parameters must be specified for a specific algorithm. We show here some examples how this can to be done. (Note that the example URIs might not exist anymore.)
+
+* [TextExtractor](#TextExtractor)
+* [BibliographyExtractor](#BibliographyExtractor)
+* [PatternApplier](#PatternApplier)
+* [ApplyPatternAndResolve](#ApplyPatternAndResolve)
+* [FrequencyBasedBootstrapping](#FrequencyBasedBootstrapping)
+* [Using Tags](#Using Tags)
+
+
+In addition, tagMap objects can be specified to [select input files or extraction patterns by their tags](#Selection of input files and extraction patterns using tags).
+
+
 
 ## TextExtractor
 
@@ -99,7 +111,7 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
 }
 ```
 
-## Specifying [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity) and [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) uris indirectly by using their tags
+## Using Tags
 Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity) or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
 
 ```js
