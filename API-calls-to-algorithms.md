@@ -71,8 +71,7 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
 ```
 
 ## FrequencyBasedBootstrapping
-This algorithm requires a set of inputFiles and a set of seeds to learn patterns on the data. The fields `maxIterations`, `upperCaseConstraint`, `bootstrapStrategy` and `removeBib` or optional. If not specified, default values will be used. Note: setting `upperCaseConstraint` to `true` is strongly recommended. 
-...link to allowed values...
+This algorithm requires a set of inputFiles and a set of seeds to learn patterns on the data. The fields `maxIterations`, `upperCaseConstraint`, `bootstrapStrategy` and `removeBib` or optional. If not specified, default values will be used. 
 
 ```js
 {
@@ -85,11 +84,24 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
   ],
   "bootstrapStrategy":"mergeAll",
   "upperCaseConstraint":"true",
-  "maxIterations": 3,
-  "removeBib":"false",
+  "maxIterations": 5,
+  "removeBib":"true",
   "reliabilityThreshold": 0.6
 }
 ```
+
+`seeds`: names of dataset titles that are likely to occur in the input documents
+
+`upperCaseConstraint`: if set to _true_, references are only accepted if they contain at least one upper-case character. Recommended: `true`
+
+`bootstrapStrategy`: Strategy for inducing patterns. Possible values: `mergeAll`, `mergeCurrent`, `mergeNew`, `separate`. Recommended: `mergeAll`
+
+`maxIterations`: maximum number of iterations for the algorithm. Recommended: `5`
+
+`removeBib`: if set to true, bibliography sections will be removed from the input files. Recommended: `true`
+
+`reliabilityThreshold`: threshold for accepting new patterns. Recommended: `0.6`
+
 
 ## Assigning Tags
 For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s. Simply add a line specifying a list of tags to the json call:
