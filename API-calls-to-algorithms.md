@@ -137,7 +137,7 @@ To assign tags to files and patterns created during learning with FrequencyBased
 ```
 
 ## Using Tags
-Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity) or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify a tagMap listing their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
+Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity) or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify `infolisFileTags` or `infolisPatternTags` listing their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
 
 ```js
 {
@@ -145,5 +145,8 @@ Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schem
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
   ],
-  "tagMap": {"InfolisPattern": ["tag1", "tag2"] }
+  "infolisPatternTags": [
+    "tag1",
+    "tag2"
+  ]
 }
