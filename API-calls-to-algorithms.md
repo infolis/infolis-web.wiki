@@ -137,13 +137,16 @@ Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schem
 
 ```js
 {
-  "algorithm": "io.github.infolis.algorithm.PatternApplier",
+  "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
   ],
   "infolisPatternTags": [
     "tag1",
     "tag2"
+  ],
+  "queryServices": [
+    "io.github.infolis.resolve.DaraSolrQueryService"
   ]
 }
 ```
