@@ -145,3 +145,13 @@ Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schem
     "tag2"
   ]
 }
+
+## TagResolver
+
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.TagResolver",
+  "infolisPatternTags": ["needle"]
+}
+```
+The resulting execution will be linked directly to the corresponding [patterns](http://infolis.gesis.org/infolink/schema/patterns).
