@@ -47,7 +47,7 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 {
   "algorithm": "io.github.infolis.algorithm.BibliographyExtractor",
   "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/7a1a2f50-8f20-11e5-9bfb-37e8acc5d407"
+    "http://infolis.gesis.org/infolink/api/infolisFile/0160df00-8e03-11e5-a685-9558fb1aafbd"
   ]
 }
 ```
