@@ -70,7 +70,7 @@ This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infoli
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [QueryService URIs](http://infolis.gesis.org/infolink/api/queryService). 
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [QueryService](http://infolis.gesis.org/infolink/api/queryService) class names. 
 
 ```js
 {
