@@ -7,7 +7,6 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 * [TextExtractor](#textextractor)
 * [BibliographyExtractor](#bibliographyextractor)
-* [PatternApplier](#patternapplier)
 * [ApplyPatternAndResolve](#applypatternandresolve)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
 * [Utility: Assigning Tags](#assigning-tags)
@@ -48,22 +47,6 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
   "algorithm": "io.github.infolis.algorithm.BibliographyExtractor",
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/0160df00-8e03-11e5-a685-9558fb1aafbd"
-  ]
-}
-```
-
-## PatternApplier
-
-This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s on given inputFiles to extract [TextualReferences](http://infolis.gesis.org/infolink/schema/TextualReference). It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles and a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern).
-
-```js
-{
-  "algorithm": "io.github.infolis.algorithm.PatternApplier",
-  "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
-  ],
-  "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/1cdf46e0-87a0-11e5-8843-4fc67ab473b4"
   ]
 }
 ```
