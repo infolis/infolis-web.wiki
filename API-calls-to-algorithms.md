@@ -11,6 +11,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
 * [Utility: Assigning Tags](#assigning-tags)
 * [Utility: Using Tags](#using-tags)
+* [TagResolver](#tagresolver)
 
 
 ## TextExtractor
@@ -145,6 +146,7 @@ Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schem
     "tag2"
   ]
 }
+```
 
 ## TagResolver
 
