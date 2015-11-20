@@ -65,7 +65,7 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
     "http://infolis.gesis.org/infolink/api/infolisPattern/1cdf46e0-87a0-11e5-8843-4fc67ab473b4"
   ],
   "queryServices": [
-    "io.github.infolis.datasetMatcher.DaraSolrQueryService"
+    "io.github.infolis.resolve.DaraSolrQueryService"
   ]
 }
 ```
