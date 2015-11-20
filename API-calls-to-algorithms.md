@@ -137,7 +137,7 @@ To assign tags to files and patterns created during learning with FrequencyBased
 ```
 
 ## Using Tags
-Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity)  or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify `infolisFileTags`, `entityTags` or `infolisPatternTags` listing their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
+Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity)  or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify `infolisFileTags`, `infolisEntityTags` or `infolisPatternTags` listing their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
 
 ```js
 {
