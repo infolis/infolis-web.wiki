@@ -54,7 +54,7 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [QueryService](http://infolis.gesis.org/infolink/api/queryService) class names. 
+This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses).
 
 ```js
 {
@@ -67,6 +67,23 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
   ],
   "queryServiceClasses": [
     "io.github.infolis.resolve.DaraSolrQueryService"
+  ]
+}
+```
+
+Alternatively, you can use a list of [queryService](http://infolis.gesis.org/infolink/api/queryService) URIs instead of the QueryServiceClasses, which you can for example create by [POST api/queryService](http://infolis.gesis.org/infolink/api#!/rest-ld-queryService/post_api_queryService)
+
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
+  ],
+  "patterns": [
+    "http://infolis.gesis.org/infolink/api/infolisPattern/ebc25f00-910b-11e5-93cc-8fd4c6a22003"
+  ],
+  "queryServices": [
+    "http://infolis.gesis.org/infolink/api/queryService/5ef0fd00-9149-11e5-8932-2965e57e493a"
   ]
 }
 ```
