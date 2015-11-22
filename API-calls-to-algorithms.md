@@ -60,15 +60,16 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
 {
   "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
   "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
+    "http://infolis.gesis.org/infolink/api/infolisFile/b3ce30f0-8f6d-11e5-8f69-051f8d3dc8ce"
   ],
   "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/ebc25f00-910b-11e5-93cc-8fd4c6a22003"
+    "http://infolis.gesis.org/infolink/api/infolisPattern/d2ec7fc0-8f48-11e5-9bfb-37e8acc5d407"
   ],
-  "queryServiceClasses": [
-    "io.github.infolis.resolve.DaraSolrQueryService"
+"queryServiceClasses": [
+    "io.github.infolis.resolve.DaraHTMLQueryService"
   ]
 }
+
 ```
 
 Alternatively, you can use a list of [queryService](http://infolis.gesis.org/infolink/api/queryService) URIs instead of the QueryServiceClasses, which you can for example create by [POST api/queryService](http://infolis.gesis.org/infolink/api#!/rest-ld-queryService/post_api_queryService)
