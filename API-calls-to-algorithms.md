@@ -7,6 +7,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 * [TextExtractor](#textextractor)
 * [BibliographyExtractor](#bibliographyextractor)
+* [RegexSearcher](#regexsearcher)
 * [ApplyPatternAndResolve](#applypatternandresolve)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
 * [Utility: Assigning Tags](#assigning-tags)
@@ -51,10 +52,24 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
   ]
 }
 ```
+## RegexSearcher
+RegexSearcher can be used to search for [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s in input text files. It outputs a list of [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. It only uses the patternRegex field of an [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern).
+
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.RegexSearcher",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
+  ],
+  "patterns": [
+    "http://infolis.gesis.org/infolink/api/infolisPattern/ebc25f00-910b-11e5-93cc-8fd4c6a22003"
+  ]
+}
+```
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern]s on given inputFiles to extract [TextualReference]s. In a second step, these references are mapped to datasets and a list of EntityLinks is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses).
+This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s on given inputFiles to extract [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. In a second step, these references are mapped to datasets and a list of [EntityLink](http://infolis.gesis.org/infolink/api/entityLink)s is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses).
 
 ```js
 {
