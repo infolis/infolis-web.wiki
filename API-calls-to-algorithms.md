@@ -65,7 +65,7 @@ This algorithm applies selected [InfolisPattern]s on given inputFiles to extract
   "patterns": [
     "http://infolis.gesis.org/infolink/api/infolisPattern/ebc25f00-910b-11e5-93cc-8fd4c6a22003"
   ],
-  "queryServices": [
+  "queryServiceClasses": [
     "io.github.infolis.resolve.DaraSolrQueryService"
   ]
 }
@@ -146,7 +146,7 @@ Selecting [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPatte
     "tag1",
     "tag2"
   ],
-  "queryServices": [
+  "queryServiceClasses": [
     "io.github.infolis.resolve.DaraSolrQueryService"
   ]
 }
