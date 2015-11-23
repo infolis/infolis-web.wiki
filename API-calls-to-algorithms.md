@@ -7,6 +7,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 * [TextExtractor](#textextractor)
 * [BibliographyExtractor](#bibliographyextractor)
+* [SearchTermPosition](#searchtermposition)
 * [RegexSearcher](#regexsearcher)
 * [PatternApplier](#patternapplier)
 * [ApplyPatternAndResolve](#applypatternandresolve)
@@ -53,6 +54,20 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
   ]
 }
 ```
+
+## SearchTermPosition
+SearchTermPosition searches for *searchQuery* in all *inputFiles* and stores a list of all documents containing the query in *matchingFilenames*.
+
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.SearchTermPosition",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
+  ],
+  "searchQuery": "ALLBUS"
+}
+```
+
 ## RegexSearcher
 RegexSearcher can be used to search for [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s in input text files. It outputs a list of [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. It only uses the patternRegex field of an [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern).
 
