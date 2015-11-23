@@ -8,6 +8,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [TextExtractor](#textextractor)
 * [BibliographyExtractor](#bibliographyextractor)
 * [RegexSearcher](#regexsearcher)
+* [PatternApplier](#patternapplier)
 * [ApplyPatternAndResolve](#applypatternandresolve)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
 * [Utility: Assigning Tags](#assigning-tags)
@@ -58,6 +59,22 @@ RegexSearcher can be used to search for [InfolisPattern](http://infolis.gesis.or
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.RegexSearcher",
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
+  ],
+  "patterns": [
+    "http://infolis.gesis.org/infolink/api/infolisPattern/73a9ca20-9170-11e5-b766-79e24814c4c9"
+  ]
+}
+```
+
+## PatternApplier
+
+PatternApplier is the optimized version of RegexSearcher. It uses a lucene index and the luceneQuery property of [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s to make a pre-selection of documents and then applies the RegexSearcher on them. 
+
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.PatternApplier",
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
   ],
