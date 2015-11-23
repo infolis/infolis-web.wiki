@@ -5,6 +5,7 @@
 
 All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/schema/algorithm). They can be called from the [api/execute](http://infolis.gesis.org/infolink/api#!/helper/post_api_execute) endpoint. In this interface you have to input some JSON for the required parameter `execution`. The Model Schema on the right can be useful, but normally only a fraction of the parameters must be specified for a specific algorithm. We show here some examples how this can to be done. (Note that the example URIs might not exist anymore.)
 
+* [Utility: Assigning Tags](#assigning-tags)
 * [TextExtractor](#textextractor)
 * [BibliographyExtractor](#bibliographyextractor)
 * [SearchTermPosition](#searchtermposition)
@@ -12,10 +13,22 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [PatternApplier](#patternapplier)
 * [ApplyPatternAndResolve](#applypatternandresolve)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
-* [Utility: Assigning Tags](#assigning-tags)
 * [Utility: Using Tags](#using-tags)
 * [TagResolver](#tagresolver)
 
+
+
+## Assigning Tags
+For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s. You should always specify tags when posting an execution. To do so, simply add a line specifying a list of tags to the json call:
+```js
+{
+  ...
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
+  ...
+}
+```
 
 ## TextExtractor
 
@@ -24,9 +37,12 @@ The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile 
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.TextExtractor",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
-  ]
+  ],
 }
 ```
 
@@ -35,6 +51,9 @@ If you like to remove the bibliography sections during text extraction, you can 
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.TextExtractor",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
   ],
@@ -49,6 +68,9 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.BibliographyExtractor",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/0160df00-8e03-11e5-a685-9558fb1aafbd"
   ]
@@ -74,6 +96,9 @@ RegexSearcher can be used to search for [InfolisPattern](http://infolis.gesis.or
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.RegexSearcher",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
   ],
@@ -90,6 +115,9 @@ PatternApplier is the optimized version of RegexSearcher. It uses a lucene index
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.PatternApplier",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
   ],
@@ -106,13 +134,16 @@ This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infoli
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/b3ce30f0-8f6d-11e5-8f69-051f8d3dc8ce"
   ],
   "patterns": [
     "http://infolis.gesis.org/infolink/api/infolisPattern/d2ec7fc0-8f48-11e5-9bfb-37e8acc5d407"
   ],
-"queryServiceClasses": [
+  "queryServiceClasses": [
     "io.github.infolis.resolve.DaraHTMLQueryService"
   ]
 }
@@ -124,6 +155,9 @@ Alternatively, you can use a list of [queryService](http://infolis.gesis.org/inf
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
   ],
@@ -142,6 +176,9 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.FrequencyBasedBootstrapping",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
   ],
@@ -168,34 +205,6 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
 
 `reliabilityThreshold`: threshold for accepting new patterns. Recommended: `0.6`
 
-
-## Assigning Tags
-For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s. Simply add a line specifying a list of tags to the json call:
-```js
-{
-  ...
-  "tags": ["tag1", "tag2"],
-  ...
-}
-```
-To assign tags to files and patterns created during learning with FrequencyBasedBootstrapping, for example, a call could look like this:
-```js
-{
-  "algorithm": "io.github.infolis.algorithm.FrequencyBasedBootstrapping",
-  "tags": ["tag1", "tag2"],
-  "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
-  ],
-  "seeds": [
-    "ALLBUS"
-  ],
-  "bootstrapStrategy":"mergeAll",
-  "upperCaseConstraint":"true",
-  "maxIterations": 3,
-  "removeBib":"false",
-  "reliabilityThreshold": 0.6
-}
-```
 
 ## Using Tags
 Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity)  or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify `infolisFileTags`, `infolisEntityTags` or `infolisPatternTags` listing their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
@@ -224,8 +233,10 @@ Selecting [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s:
   "infolisFileTags": ["tag1"]
 }
 ```
+The resulting execution will be linked directly to the corresponding patterns or infolis files.
 
 ## TagResolver
+To find InfolisFiles or InfolisPatterns having specific tags without linking them to an execution, you can call the TagResolver algorithm.
 
 ```js
 {
@@ -233,4 +244,3 @@ Selecting [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s:
   "infolisPatternTags": ["needle"]
 }
 ```
-The resulting execution will be linked directly to the corresponding [patterns](http://infolis.gesis.org/infolink/schema/patterns).
