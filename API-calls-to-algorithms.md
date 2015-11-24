@@ -129,7 +129,7 @@ PatternApplier is the optimized version of RegexSearcher. It uses a lucene index
 
 ## ApplyPatternAndResolve
 
-This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s on given inputFiles to extract [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. In a second step, these references are mapped to datasets and a list of [EntityLink](http://infolis.gesis.org/infolink/api/entityLink)s is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses).
+This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s on given inputFiles to extract [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. In a second step, these references are mapped to datasets and a list of [EntityLink](http://infolis.gesis.org/infolink/api/entityLink)s is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses). Currently, each [TextualReference](http://infolis.gesis.org/infolink/api/textualReference) is mapped to precisely one dataset being the top-ranked candidate returned by the queried repository. In the near future, we will enhance this approach by [linking to entities in a research data ontology](http://infolis.github.io/goals/).
 
 ```js
 {
