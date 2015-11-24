@@ -150,25 +150,7 @@ This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infoli
 
 ```
 
-Alternatively, you can use a list of [queryService](http://infolis.gesis.org/infolink/api/queryService) URIs instead of the QueryServiceClasses, which you can for example create by [POST api/queryService](http://infolis.gesis.org/infolink/api#!/rest-ld-queryService/post_api_queryService)
 
-```js
-{
-  "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
-  "tags": [
-    "socialScience", "ssoar", "en"
-  ],
-  "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/03631dd0-8de6-11e5-8a3a-bd26f41067ab"
-  ],
-  "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/ebc25f00-910b-11e5-93cc-8fd4c6a22003"
-  ],
-  "queryServices": [
-    "http://infolis.gesis.org/infolink/api/queryService/5ef0fd00-9149-11e5-8932-2965e57e493a"
-  ]
-}
-```
 
 ## FrequencyBasedBootstrapping
 This algorithm requires a set of inputFiles and a set of seeds to learn patterns on the data. The fields `maxIterations`, `upperCaseConstraint`, `bootstrapStrategy` and `removeBib` or optional. If not specified, default values will be used. 
