@@ -203,7 +203,7 @@ Selecting [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPatte
     "tag2"
   ],
   "queryServiceClasses": [
-    "io.github.infolis.resolve.DaraSolrQueryService"
+    "io.github.infolis.resolve.DaraHTMLQueryService"
   ]
 }
 ```
