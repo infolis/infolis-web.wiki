@@ -42,7 +42,7 @@ The TextExtractor extracts text from pdf files. It needs a list of [InfolisFile 
   ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
-  ],
+  ]
 }
 ```
 
