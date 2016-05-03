@@ -8,11 +8,12 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [Utility: Assigning Tags](#assigning-tags)
 * [TextExtractor](#textextractor)
 * [BibliographyExtractor](#bibliographyextractor)
-* [SearchTermPosition](#searchtermposition)
-* [RegexSearcher](#regexsearcher)
-* [PatternApplier](#patternapplier)
-* [ApplyPatternAndResolve](#applypatternandresolve)
+* [LuceneSearcher](#lucenesearcher)
+* [InfolisPatternSearcher](#infolispatternsearcher)
+* [SearchPatternsAndCreateLinks](#searchpatternsandcreatelinks)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
+* [LearnPatternsAndCreateLinks](#learnpatternsandcreatelinks)
+* [DoiSearcher](#doisearcher)
 * [Utility: Using Tags](#using-tags)
 * [TagResolver](#tagresolver)
 
@@ -77,25 +78,18 @@ The BibliographyExtractor can also be applied on existing text files. It needs a
 }
 ```
 
-## SearchTermPosition
-SearchTermPosition searches for *searchQuery* in all *inputFiles* and stores a list of all documents containing the query in *matchingFilenames*.
-
+## LuceneSearcher
+LuceneSearcher searches for lucene queries specified in the luceneQuery field of [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s in input text files. It outputs a list of [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. 
 ```js
-{
-  "algorithm": "io.github.infolis.algorithm.SearchTermPosition",
-  "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
-  ],
-  "searchQuery": "ALLBUS"
-}
 ```
 
-## RegexSearcher
-RegexSearcher can be used to search for [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s in input text files. It outputs a list of [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. It only uses the patternRegex field of an [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern).
+
+## InfolisPatternSearcher
+InfolisPatternSearcher can be used to search for [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s in input text files. It outputs a list of [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s and uses both the luceneQuery and patternRegex fields.
 
 ```js
 {
-  "algorithm": "io.github.infolis.algorithm.RegexSearcher",
+  "algorithm": "io.github.infolis.algorithm.InfolisPatternSearcher",
   "tags": [
     "socialScience", "ssoar", "en"
   ],
@@ -108,32 +102,13 @@ RegexSearcher can be used to search for [InfolisPattern](http://infolis.gesis.or
 }
 ```
 
-## PatternApplier
+## SearchPatternsAndCreateLinks
 
-PatternApplier is the optimized version of RegexSearcher. It uses a lucene index and the luceneQuery property of [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s to make a pre-selection of documents and then applies the RegexSearcher on them. 
-
-```js
-{
-  "algorithm": "io.github.infolis.algorithm.PatternApplier",
-  "tags": [
-    "socialScience", "ssoar", "en"
-  ],
-  "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
-  ],
-  "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/73a9ca20-9170-11e5-b766-79e24814c4c9"
-  ]
-}
-```
-
-## ApplyPatternAndResolve
-
-This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s on given inputFiles to extract [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. In a second step, these references are mapped to datasets and a list of [EntityLink](http://infolis.gesis.org/infolink/api/entityLink)s is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses). Currently, each [TextualReference](http://infolis.gesis.org/infolink/api/textualReference) is mapped to precisely one dataset being the top-ranked candidate returned by the queried repository. In the near future, we will enhance this approach by [linking to entities in a research data ontology](http://infolis.github.io/goals/).
+This algorithm searches selected [InfolisPattern](http://infolis.gesis.org/infolink/api/infolisPattern)s in given inputFiles to extract [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s. In a second step, these references are mapped to datasets and a list of [EntityLink](http://infolis.gesis.org/infolink/api/entityLink)s is returned. It requires a list of [InfolisFile URIs](http://infolis.gesis.org/infolink/api/infolisFile) as inputFiles, a list of [InfolisPattern URIs](http://infolis.gesis.org/infolink/api/infolisPattern) and a list of [queryServiceClasses](http://infolis.gesis.org/infolink/schema/queryServiceClasses). Currently, each [TextualReference](http://infolis.gesis.org/infolink/api/textualReference) is either mapped to precisely one dataset being the top-ranked candidate returned by the queried repository (when BestMatchLinker is used) or to all fitting datasets in the queried repository (when MultiMatchesLinker is used). In the near future, we will enhance this approach by [linking to entities in a research data ontology](http://infolis.github.io/goals/).
 
 ```js
 {
-  "algorithm": "io.github.infolis.algorithm.ApplyPatternAndResolve",
+  "algorithm": "io.github.infolis.algorithm.SearchPatternsAndCreateLinks",
   "tags": [
     "socialScience", "ssoar", "en"
   ],
@@ -146,6 +121,8 @@ This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infoli
   "queryServiceClasses": [
     "io.github.infolis.resolve.DaraHTMLQueryService"
   ]
+.................
+.................
 }
 
 ```
@@ -153,7 +130,7 @@ This algorithm applies selected [InfolisPattern](http://infolis.gesis.org/infoli
 
 
 ## FrequencyBasedBootstrapping
-This algorithm requires a set of inputFiles and a set of seeds to learn patterns on the data. The fields `maxIterations`, `upperCaseConstraint`, `bootstrapStrategy` and `removeBib` or optional. If not specified, default values will be used. 
+This algorithm requires a set of inputFiles, a set of seeds to learn patterns on the data and the information, whether the input files have to be tokenized prior to execution (they have to be tokenized unless the input files already are in tokenized form). The fields `maxIterations`, `upperCaseConstraint`, `bootstrapStrategy`, `removeBib`, `tokenizeNLs` and `ptb3Escaping` are optional. If not specified, default values will be used. 
 
 ```js
 {
@@ -167,6 +144,9 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
   "seeds": [
     "ALLBUS"
   ],
+  "tokenize": true,
+  "tokenizeNLs": false,
+  "ptb3Escaping": true,
   "bootstrapStrategy":"mergeAll",
   "upperCaseConstraint":"true",
   "maxIterations": 5,
@@ -186,6 +166,12 @@ This algorithm requires a set of inputFiles and a set of seeds to learn patterns
 `removeBib`: if set to true, bibliography sections will be removed from the input files. Recommended: `true`
 
 `reliabilityThreshold`: threshold for accepting new patterns. Recommended: `0.6`
+
+.............
+...........
+
+## DoiExtractor
+...
 
 
 ## Using Tags
