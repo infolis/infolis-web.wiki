@@ -15,7 +15,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [LearnPatternsAndCreateLinks](#learnpatternsandcreatelinks)
 * [DoiExtractor](#doiextractor)
 * [Utility: Using Tags](#using-tags)
-* [TagResolver](#tagresolver)
+* [TagSearcher](#tagsearcher)
 
 
 
@@ -222,12 +222,12 @@ Selecting [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s:
 ```
 The resulting execution will be linked directly to the corresponding patterns or infolis files.
 
-## TagResolver
-To find InfolisFiles or InfolisPatterns having specific tags without linking them to an execution, you can call the TagResolver algorithm.
+## TagSearcher
+To find InfolisFiles or InfolisPatterns having specific tags without linking them to an execution, you can call the TagSearcher algorithm.
 
 ```js
 {
-  "algorithm": "io.github.infolis.algorithm.TagResolver",
+  "algorithm": "io.github.infolis.algorithm.TagSearcher",
   "infolisPatternTags": ["needle"]
 }
 ```
