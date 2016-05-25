@@ -131,10 +131,9 @@ This algorithm searches selected [InfolisPattern](http://infolis.gesis.org/infol
     "http://infolis.gesis.org/infolink/api/infolisPattern/d2ec7fc0-8f48-11e5-9bfb-37e8acc5d407"
   ],
   "queryServiceClasses": [
-    "io.github.infolis.resolve.DaraHTMLQueryService"
-  ]
-.................
-.................
+    "io.github.infolis.infolink.querying.DaraHTMLQueryService"
+  ],
+  "searchResultLinkerClass": "io.github.infolis.algorithm.BestMatchLinker"
 }
 
 ```
