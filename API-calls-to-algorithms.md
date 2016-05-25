@@ -13,7 +13,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [SearchPatternsAndCreateLinks](#searchpatternsandcreatelinks)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
 * [LearnPatternsAndCreateLinks](#learnpatternsandcreatelinks)
-* [DoiSearcher](#doisearcher)
+* [DoiExtractor](#doiextractor)
 * [Utility: Using Tags](#using-tags)
 * [TagResolver](#tagresolver)
 
@@ -182,8 +182,16 @@ This algorithm requires a set of inputFiles, a set of seeds to learn patterns on
 ...........
 
 ## DoiExtractor
-...
+.....
 
+```js
+{
+    "algorithm":"io.github.infolis.algorithm.DoiExtractor",
+    "inputFiles": [
+      "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
+    ]
+}
+```
 
 ## Using Tags
 Whenever a list of uris of [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile), [Entity](http://infolis.gesis.org/infolink/schema/Entity)  or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern) instances is required as parameter, you may alternatively specify `infolisFileTags`, `infolisEntityTags` or `infolisPatternTags` listing their tags. This will fill in the uris of all corresponding items in the database having either of the specified tags. 
