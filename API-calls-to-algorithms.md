@@ -187,7 +187,7 @@ This algorithm requires a set of inputFiles, a set of seeds to learn patterns on
 {
     "algorithm":"io.github.infolis.algorithm.DoiExtractor",
     "inputFiles": [
-      "http://infolis.gesis.org/infolink/api/infolisFile/69de70e0-8d6f-11e5-868b-577996a3fa4b"
+      "http://infolis.gesis.org/infolink/api/infolisFile/5330f700-8eb9-11e5-9210-d725aa06fef6"
     ]
 }
 ```
