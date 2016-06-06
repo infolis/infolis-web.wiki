@@ -102,14 +102,14 @@ InfolisPatternSearcher can be used to search for [InfolisPattern](http://infolis
 ```js
 {
   "algorithm": "io.github.infolis.algorithm.InfolisPatternSearcher",
-  "tags": [
-    "socialScience", "ssoar", "en"
-  ],
   "inputFiles": [
     "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
   ],
-  "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/c7ae8850-2be8-11e6-99d2-9f0b0e882f15"
+  "infolisPatternTags": [
+    "ssoar", "en"
+  ],
+  "queryServiceClasses": [
+    "io.github.infolis.infolink.querying.DaraHTMLQueryService"
   ]
 }
 ```
