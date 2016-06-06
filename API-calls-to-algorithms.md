@@ -12,7 +12,6 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [InfolisPatternSearcher](#infolispatternsearcher)
 * [SearchPatternsAndCreateLinks](#searchpatternsandcreatelinks)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
-* [LearnPatternsAndCreateLinks](#learnpatternsandcreatelinks)
 * [DoiExtractor](#doiextractor)
 * [Utility: Using Tags](#using-tags)
 * [TagSearcher](#tagsearcher)
