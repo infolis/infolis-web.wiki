@@ -125,17 +125,16 @@ This algorithm searches selected [InfolisPattern](http://infolis.gesis.org/infol
     "socialScience", "ssoar", "en"
   ],
   "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/b3ce30f0-8f6d-11e5-8f69-051f8d3dc8ce"
+    "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
   ],
   "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/d2ec7fc0-8f48-11e5-9bfb-37e8acc5d407"
+    "http://infolis.gesis.org/infolink/api/infolisPattern/c7ae8850-2be8-11e6-99d2-9f0b0e882f15"
   ],
   "queryServiceClasses": [
     "io.github.infolis.infolink.querying.DaraHTMLQueryService"
   ],
   "searchResultLinkerClass": "io.github.infolis.algorithm.BestMatchLinker"
 }
-
 ```
 
 
