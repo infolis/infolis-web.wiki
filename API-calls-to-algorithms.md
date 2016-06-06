@@ -106,10 +106,10 @@ InfolisPatternSearcher can be used to search for [InfolisPattern](http://infolis
     "socialScience", "ssoar", "en"
   ],
   "inputFiles": [
-    "http://infolis.gesis.org/infolink/api/infolisFile/b6453b30-90bc-11e5-a0e4-eb7dca62b932"
+    "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
   ],
   "patterns": [
-    "http://infolis.gesis.org/infolink/api/infolisPattern/73a9ca20-9170-11e5-b766-79e24814c4c9"
+    "http://infolis.gesis.org/infolink/api/infolisPattern/c7ae8850-2be8-11e6-99d2-9f0b0e882f15"
   ]
 }
 ```
