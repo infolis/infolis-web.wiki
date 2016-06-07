@@ -12,6 +12,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [InfolisPatternSearcher](#infolispatternsearcher)
 * [SearchPatternsAndCreateLinks](#searchpatternsandcreatelinks)
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
+* [ReliabilityBasedBootstrapping](#reliabilitybasedbootstrapping)
 * [DoiExtractor](#doiextractor)
 * [Utility: Using Tags](#using-tags)
 * [TagSearcher](#tagsearcher)
@@ -175,6 +176,33 @@ This algorithm requires a set of inputFiles, a set of seeds to learn patterns on
 
 .............
 ...........
+
+
+### ReliabilityBasedBootstrapping
+This algorithm is called just like the FrequencyBasedBootstrapping algorithm. Only the values for `algorithm` and `bootstrapStrategy` have to be changed. 
+
+```js
+{
+  "algorithm": "io.github.infolis.algorithm.ReliabilityBasedBootstrapping",
+  "tags": [
+    "socialScience", "ssoar", "en"
+  ],
+  "inputFiles": [
+    "http://infolis.gesis.org/infolink/api/infolisFile/ac472af0-8df4-11e5-99dc-bdf72f9f3c6f"
+  ],
+  "seeds": [
+    "ALLBUS"
+  ],
+  "tokenize": true,
+  "tokenizeNLs": false,
+  "ptb3Escaping": true,
+  "bootstrapStrategy":"reliability",
+  "upperCaseConstraint":"false",
+  "maxIterations": 2,
+  "removeBib":"true",
+  "reliabilityThreshold": 0.0
+}
+```
 
 ## DoiExtractor
 .....
