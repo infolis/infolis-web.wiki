@@ -106,9 +106,6 @@ InfolisPatternSearcher can be used to search for [InfolisPattern](http://infolis
   ],
   "infolisPatternTags": [
     "ssoar", "en"
-  ],
-  "queryServiceClasses": [
-    "io.github.infolis.infolink.querying.DaraHTMLQueryService"
   ]
 }
 ```
