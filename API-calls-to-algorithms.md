@@ -14,6 +14,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 * [FrequencyBasedBootstrapping](#frequencybasedbootstrapping)
 * [ReliabilityBasedBootstrapping](#reliabilitybasedbootstrapping)
 * [DoiExtractor](#doiextractor)
+* [SearchDoisAndCreateLinks](#searchdoisandcreatelinks)
 * [Utility: Using Tags](#using-tags)
 * [TagSearcher](#tagsearcher)
 
@@ -213,6 +214,19 @@ This algorithm is called just like the FrequencyBasedBootstrapping algorithm. On
     "inputFiles": [
       "http://infolis.gesis.org/infolink/api/infolisFile/5330f700-8eb9-11e5-9210-d725aa06fef6"
     ]
+}
+```
+
+## SearchDoisAndCreateLinks
+...
+
+```js
+{
+    "algorithm":"SearchDoisAndCreateLinks",
+    "inputFiles": [
+      "http://infolis.gesis.org/infolink/api/infolisFile/5330f700-8eb9-11e5-9210-d725aa06fef6"
+    ],
+    "queryServiceClasses": ["DaraHTMLQueryService"]
 }
 ```
 
