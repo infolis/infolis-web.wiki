@@ -224,9 +224,11 @@ This algorithm is called just like the FrequencyBasedBootstrapping algorithm. On
 {
     "algorithm":"io.github.infolis.algorithm.SearchDoisAndCreateLinks",
     "inputFiles": [
-      "http://infolis.gesis.org/infolink/api/infolisFile/5330f700-8eb9-11e5-9210-d725aa06fef6"
+      "http://infolis.gesis.org/infolink/api/infolisFile/f4d84380-3213-11e6-a79d-fd4261354fe5"
     ],
-    "queryServiceClasses": ["io.github.infolis.infolink.querying.DaraHTMLQueryService"]
+    "queryServiceClasses": [
+      "io.github.infolis.infolink.querying.DaraHTMLQueryService"
+    ]
 }
 ```
 
