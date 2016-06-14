@@ -206,7 +206,7 @@ This algorithm is called just like the FrequencyBasedBootstrapping algorithm. On
 ```
 
 ## DoiExtractor
-.....
+This algorithm detects DOIs in texts and returns them as [TextualReference](http://infolis.gesis.org/infolink/api/textualReference)s.
 
 ```js
 {
@@ -218,7 +218,7 @@ This algorithm is called just like the FrequencyBasedBootstrapping algorithm. On
 ```
 
 ## SearchDoisAndCreateLinks
-...
+This algorithm detects DOIs in texts and links them to datasets in the repositories queried by the given queryServiceClasses.
 
 ```js
 {
