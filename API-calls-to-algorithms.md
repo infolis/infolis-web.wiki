@@ -21,7 +21,7 @@ All algorithms are [listed in the schema](http://infolis.gesis.org/infolink/sche
 
 
 ## Assigning Tags
-For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s. You should always specify tags when posting an execution. To do so, simply add a line specifying a list of tags to the json call:
+For each call, you can specify a set of tags to assign to all database entries resulting from this call. These tags can later be used to select [InfolisFile](http://infolis.gesis.org/infolink/schema/InfolisFile)s or [InfolisPattern](http://infolis.gesis.org/infolink/schema/InfolisPattern)s. You should always specify tags when posting an execution. Pleaser refer to our [best practices for using tags](https://github.com/infolis/infolis-web/wiki/Best-practices-for-using-tags). Simply add a line specifying a list of tags to the json call:
 ```js
 {
   ...
